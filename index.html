@@ -140,7 +140,7 @@ for(const o of story){
   const l=o.s||o.strip||o.pile;if(l)o.o=l.map(card);
   if(o.full){const d=make(`<div class="w">${pic(o.full[0])}</div>`,'full'),im=d.querySelector('img');im.style.objectPosition=o.full[1];o.o=[{el:d,w:d.firstChild,img:im}]}
 }
-const poles=Array.from({length:32},(_,i)=>{const c=flags[i>25?i-26:(i*5+(i/6|0)*2)%6],d=make(`<b></b><img src="flags/${c}.svg" alt="${names[c]}">`,'flag');d.lastChild.style.animationDelay=-rnd(i)*2+'s';return d});
+const poles=Array.from({length:32},(_,i)=>{const c=i===1?'dk':i===5?'de':flags[i>25?i-26:(i*5+(i/6|0)*2)%6],d=make(`<b></b><img src="flags/${c}.svg" alt="${names[c]}">`,'flag');d.lastChild.style.animationDelay=-rnd(i)*2+'s';return d});
 const bossEl=make(`<div class="hud"><h2></h2><div class="hp"><i></i></div><div class="km"></div></div>
 <div id="mon"><svg viewBox="0 0 300 270" stroke="#160d2c" stroke-width="7" stroke-linejoin="round" stroke-linecap="round">
 <path class="arm" fill="#5a4a94" d="M52 150C18 140 2 108 10 74l16 14 8-22 14 22 18-10c0 24 6 40 18 48z"/><path class="arm" fill="#5a4a94" d="M248 150c34-10 50-42 42-76l-16 14-8-22-14 22-18-10c0 24-6 40-18 48z"/>

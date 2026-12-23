@@ -44,11 +44,16 @@ h2{font-size:clamp(34px,9.5vmin,60px)}
 #veil{position:fixed;inset:0;background:#ffd166;opacity:0;pointer-events:none;transition:opacity .55s}#veil.on{opacity:1}
 #stage.xs .end img{display:none}#stage.sm .end img{width:120px}#stage.xs .ch img{max-width:110px}
 #fx{pointer-events:none}
+#mus{position:absolute;right:14px;top:44px;width:46px;height:46px;border-radius:50%;border:3px solid #fff;background:var(--red);cursor:pointer;padding:0;box-shadow:0 3px 10px rgba(40,15,20,.3)}
+#mus svg,#play svg{width:22px;height:22px;fill:#fff;stroke:#fff;stroke-width:2.4;stroke-linecap:round;vertical-align:-4px}#mus .x{display:none}#mus.off{background:#8a7f86}#mus.off .x{display:inline}
+#play{font:inherit;font-size:21px;color:#fff;background:var(--red);border:3px solid #fff;border-radius:99px;padding:12px 26px;min-height:52px;margin-top:22px;cursor:pointer}
+#open .go{margin-top:14px}#stage.sm #play{margin-top:14px}
+#gifts{position:fixed;inset:0;width:100%;height:100%;border:0;background:#ffd166;opacity:0;transition:opacity .5s}#gifts.on{opacity:1}
 
 #open .go{margin-top:18px}
 #stage.sm #open img{width:112px;margin-bottom:8px}#stage.sm #open p{margin-top:8px}
 .boss{color:#fff;text-align:center;user-select:none;-webkit-user-select:none;touch-action:manipulation}
-.boss .hud{position:absolute;top:44px;left:30px;right:30px}
+.boss .hud{position:absolute;top:44px;left:72px;right:72px}
 .boss h2{font-size:clamp(29px,8.4vmin,52px)}
 .hp{height:20px;margin:9px auto 0;max-width:420px;border:3px solid #fff;border-radius:99px;background:#150e2b;overflow:hidden}
 .hp i{display:block;height:100%;background:#ff5d6c;transform-origin:0 0}
@@ -74,10 +79,11 @@ h2{font-size:clamp(34px,9.5vmin,60px)}
 </style></head><body>
 <div id="sp"></div>
 <main id="stage"><canvas id="cv"></canvas><div id="world">
-<div class="i" id="open"><img src="dog/hug.png" alt=""><h1>For Shu</h1><p>From A to B, and everything we found on the way.</p><p class="go">Scroll to start walking</p></div>
+<div class="i" id="open"><img src="dog/hug.png" alt=""><h1>For Shu</h1><p>From A to B, and everything we found on the way.</p><button id="play"><svg viewBox="0 0 24 24"><path d="M9 18V5l11-2v13" fill="none"/><circle cx="6.5" cy="18" r="2.5"/><circle cx="17.5" cy="16" r="2.5"/></svg> Start the journey</button><p class="go">with music and sound</p></div>
 </div>
 <button id="dog" aria-label="Give the puppy a pat"><img src="dog/walk.png" alt=""></button>
-<canvas id="fx"></canvas><div id="flash"></div><div id="bar" aria-hidden="true">A<div><i></i></div>B</div></main><div id="veil"></div>
+<canvas id="fx"></canvas><div id="flash"></div><button id="mus" class="off" aria-label="Sound on or off"><svg viewBox="0 0 24 24"><path d="M9 18V5l11-2v13" fill="none"/><circle cx="6.5" cy="18" r="2.5"/><circle cx="17.5" cy="16" r="2.5"/><path class="x" d="M3 3l18 18"/></svg></button><div id="bar" aria-hidden="true">A<div><i></i></div>B</div></main><div id="veil"></div>
+<script src="audio.js"></script>
 <script>
 {
 /* ---------- THE STORY: change anything here ---------- */
@@ -245,7 +251,7 @@ const monAt=()=>[W/2+F.kx,H*.47+F.ky];
 function attack(x,y){ // a tap anywhere sends a heart from the puppy to the boss
   if(!F.ready||F.won||F.ko||F.n+shots.length>=BOSS.taps)return;
   jump=Math.max(jump,.55);F.last=performance.now();const [mx,my]=monAt(),R=MZ*.3*F.size;
-  rings.push({x,y,r:8,v:190,l:1,w:4,c:'#ffd166'});
+  rings.push({x,y,r:8,v:190,l:1,w:4,c:'#ffd166'});snd.fx('shoot');
   shots.push({t:0,x0:dogAt[0],y0:dogAt[1]-DW*.7,x1:mx+cl(x-mx,-R,R),y1:my+cl(y-my,-R,R),b:(F.n+shots.length+1)%(BOSS.taps/4)===0,s:Math.random()<.5?-1:1})}
 function land(s){
   F.n++;const k=F.n/BOSS.taps,big=s.b,step=Math.round(BOSS.km/BOSS.taps/10)*10;
@@ -253,19 +259,19 @@ function land(s){
   mon.classList.add('hit');clearTimeout(F.h);F.h=setTimeout(()=>mon.classList.remove('hit'),big?380:110);
   spark(s.x1,s.y1,big?46:14,big?430:270,['#ff6b7a','#ffd166','#fff']);rings.push({x:s.x1,y:s.y1,r:10,v:big?900:420,l:1,w:big?13:7,c:'#fff'});
   if(!calm)monS.animate([{filter:'brightness(2.6)'},{filter:'brightness(1)'}],{duration:190});
-  if(big){flash(.38);pop2(BOSS.shout[Math.round(k*4)-1],W/2,H*.3,1);}else{pop2('-'+step+' km',s.x1,s.y1-20);}
+  if(big){flash(.38);pop2(BOSS.shout[Math.round(k*4)-1],W/2,H*.3,1);snd.duck(.35,.5);snd.fx('big',Math.round(k*4),F.size)}else{pop2('-'+step+' km',s.x1,s.y1-20);snd.fx('hit',F.n,F.size)}
   try{navigator.vibrate&&navigator.vibrate(big?45:14)}catch{}
   mon.classList.toggle('s2',k>=.34&&k<.68);mon.classList.toggle('s3',k>=.68);
-  if(F.n>=BOSS.taps){F.ko=performance.now();tell('');}
+  if(F.n>=BOSS.taps){F.ko=performance.now();tell('');snd.duck(.12,1.6);snd.fx('fall')}
   else tell(k<.25?BOSS.go:k<.5?BOSS.cheer[0]:k<.78?BOSS.cheer[1]:BOSS.cheer[2],1)}
-function win(){F.won=true;F.ko=0;bossEl.classList.add('won');mon.style.display='none';const [x,y]=monAt();flash(.85);F.shake=22;jump=1.3;
+function win(){F.won=true;F.ko=0;bossEl.classList.add('won');mon.style.display='none';const [x,y]=monAt();flash(.85);F.shake=22;jump=1.3;snd.duck(.05,1.9);snd.fx('win');
   spark(x,y,130,640,['#ff6b7a','#ffd166','#fff','#8fd3f0']);for(let i=0;i<4;i++)rings.push({x,y,r:8+i*4,v:460+i*330,l:1.2,w:15-i*3,c:i%2?'#ffd166':'#fff'});
   try{sessionStorage.setItem('won',1);navigator.vibrate&&navigator.vibrate([60,40,140])}catch{}
   setTimeout(()=>{tell(BOSS.next,1);$('#sp').style.height=T+H+'px'},1500);
-  if(!calm)[350,750,1150].forEach((d,i)=>setTimeout(()=>{spark(W*[.22,.8,.5][i],H*[.3,.24,.18][i],42,400,['#ff6b7a','#ffd166','#fff']);},d))}
+  if(!calm)[350,750,1150].forEach((d,i)=>setTimeout(()=>{spark(W*[.22,.8,.5][i],H*[.3,.24,.18][i],42,400,['#ff6b7a','#ffd166','#fff']);snd.fx('firework');},d))}
 function fight(now,dt){
   const near=v>TB-H*1.2&&v<TB+H*1.3,s=dt/1000;
-  if(!F.won&&v>=TB-3&&!F.ready&&!F.wait){F.wait=1;F.shake=20;F.sq=-.7;tell(BOSS.intro);const p=monAt();rings.push({x:p[0],y:p[1],r:MZ*.3,v:760,l:1,w:14,c:'#a996f0'});setTimeout(()=>{F.ready=1;tell(BOSS.go,1)},1500)}
+  if(!F.won&&v>=TB-3&&!F.ready&&!F.wait){F.wait=1;F.shake=20;snd.duck(.25,1.1);snd.fx('roar');F.sq=-.7;tell(BOSS.intro);const p=monAt();rings.push({x:p[0],y:p[1],r:MZ*.3,v:760,l:1,w:14,c:'#a996f0'});setTimeout(()=>{F.ready=1;tell(BOSS.go,1)},1500)}
   if(!F.ready&&!F.wait)tell(BOSS.intro);
   bossCh.bg=hex('#241b3f').map((q,i)=>mix(q,[158,220,245][i],F.clear));bossCh.fx=F.clear>.5?'heart':'rain';if(F.won)F.clear=Math.min(1,F.clear+s*1.1);
   F.shake*=Math.exp(-s*6.5);const q=calm?0:F.shake;world.style.transform=q>.3?`translate(${(Math.random()-.5)*q}px,${(Math.random()-.5)*q}px)`:'none';
@@ -286,8 +292,12 @@ function fight(now,dt){
     if(o.t>=1){shots.splice(i--,1);land(o)}}
   fg.globalAlpha=1}
 const hp2=(x,y,s)=>{fg.beginPath();fg.moveTo(x,y+s*.9);fg.bezierCurveTo(x-s*1.5,y-s*.1,x-s*.8,y-s*1.1,x,y-s*.35);fg.bezierCurveTo(x+s*.8,y-s*1.1,x+s*1.5,y-s*.1,x,y+s*.9)};
-stage.addEventListener('pointerdown',e=>{if(e.target.closest('#gift'))return;attack(e.clientX,e.clientY)});
-addEventListener('keydown',e=>{if((e.key===' '||e.key==='Enter')&&F.ready&&!F.won){e.preventDefault();if(!e.repeat)attack(W/2,H*.47)}});
+$('#play').onclick=e=>{e.stopPropagation();snd.set(true);snd.fx('go');scrollTo({top:H*.95,behavior:calm?'auto':'smooth'})};
+$('#mus').onclick=e=>{e.stopPropagation();snd.set(!snd.on)};
+document.addEventListener('snd',e=>$('#mus').classList.toggle('off',!e.detail));
+document.addEventListener('click',()=>snd.first(),true);
+stage.addEventListener('pointerdown',e=>{if(e.target.closest('#gift,#mus'))return;attack(e.clientX,e.clientY)});
+addEventListener('keydown',e=>{if((e.key===' '||e.key==='Enter')&&F.ready&&!F.won&&!(e.target.closest&&e.target.closest('#mus'))){e.preventDefault();if(!e.repeat)attack(W/2,H*.47)}});
 try{if(performance.getEntriesByType('navigation')[0].type==='back_forward'&&sessionStorage.getItem('won')){F.won=true;F.clear=1;bossEl.classList.add('won');mon.style.display='none';tell(BOSS.next,1)}}catch{}
 const look=(A,v)=>{const p=cl(v/STEP,0,N-1.001),i=p|0,k=p-i;return[mix(A[0][i],A[0][i+1],k),mix(A[1][i],A[1][i+1],k)]};
 const show=(o,on)=>{if(o.on!==on){o.on=on;o.el.style.display=on?'block':'none';if(on&&!o.h)o.hh=o.el.offsetHeight}};
@@ -363,9 +373,9 @@ function draw(now){
   dogAt=[p[0]+X0,p[1]+Y0];const dh=DW*1.06;
   dog.style.transform=`translate3d(${(dogAt[0]-DW/2).toFixed(1)}px,${(dogAt[1]-dh-bob).toFixed(1)}px,0) rotate(${(Math.sin(hop)*7*lift).toFixed(2)}deg)`;
   dog.firstChild.style.transform=`scale(${(Math.abs(face)<.12?.12*Math.sign(face||1):face).toFixed(3)},${br.toFixed(3)})`;dog.firstChild.style.transformOrigin='50% 100%';
-  fight(now,dt);
+  fight(now,dt);snd.to(!F.won&&v>TB-H*.55?'boss':'love',F.won?3.2:v>TB-H?1.1:2.4,F.won?55.65:0);
   bar.style.transform=`scaleX(${(v/T).toFixed(4)})`;
-  for(const m of marks)if(!seen.has(m)&&v>=m&&v<m+H*.5){seen.add(m);jump=.5;burst(dogAt[0],dogAt[1]-DW*.8,m===marks[marks.length-1]?9:4)}
+  for(const m of marks)if(!seen.has(m)&&v>=m&&v<m+H*.5){seen.add(m);jump=.5;if(m===marks[marks.length-1])snd.fx('heart');else if(chaps.some(c=>c.t===m)&&m>H*.8)snd.fx('chime');burst(dogAt[0],dogAt[1]-DW*.8,m===marks[marks.length-1]?9:4)}
 }
 let lift=0,want=1,marks=[];
 const pan=(o,d)=>o.img.style.transform=`translateY(${(-3.7+cl(d,-1,1)*3.6).toFixed(2)}%)`;
@@ -373,9 +383,10 @@ const pop=(o,e)=>{if(o.st){const k=ss(e,.72,1);o.st.style.transform=`translateY(
 const setup=()=>{const f=T?scrollY/T:0;build();marks=[...chaps.slice(0,-1).filter(c=>!c.boss).map(c=>c.t),...pins.map(p=>p[0]+H*.35),T-H*1.0].sort((a,b)=>a-b);if(f)scrollTo(0,v=f*T)};
 setup();v=prev=scrollY;let lw=W,lh=H;
 addEventListener('resize',()=>{const w=stage.clientWidth,h=stage.clientHeight;if(w!==lw||Math.abs(h-lh)>130){lw=w;lh=h;setup()}});
-dog.onclick=()=>{if(v>TB-9&&!F.won)return;jump=1;burst(dogAt[0],dogAt[1]-DW*.8,6)};
-$('#gift').onclick=e=>{if(e.metaKey||e.ctrlKey)return;e.preventDefault();burst(W/2,H*.6,9);$('#veil').className='on';setTimeout(()=>location.href='gift.html',calm?0:600)};
-addEventListener('pageshow',()=>$('#veil').className='');
+dog.onclick=()=>{if(v>TB-9&&!F.won)return;jump=1;snd.fx('pat');burst(dogAt[0],dogAt[1]-DW*.8,6)};
+const gifts=show=>{let f=$('#gifts');if(show&&!f){f=document.createElement('iframe');f.id='gifts';f.title='Your gifts';f.src='gift.html';f.onload=()=>f.className='on';document.body.append(f)}else if(!show&&f)f.remove();$('#veil').className=''};
+$('#gift').onclick=e=>{if(e.metaKey||e.ctrlKey)return;e.preventDefault();snd.fx('go');burst(W/2,H*.6,9);$('#veil').className='on';setTimeout(()=>{history.pushState({g:1},'');gifts(1)},calm?0:600)};
+addEventListener('popstate',e=>gifts(!!(e.state&&e.state.g)));
 // fetch the rest quietly, in order, so nothing pops in later
 addEventListener('load',async()=>{for(const o of items)if(o.img){load(o);await new Promise(f=>o.img.complete?f():(o.img.onload=o.img.onerror=f))}});
 const loop=n=>{draw(n);requestAnimationFrame(loop)};requestAnimationFrame(loop);

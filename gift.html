@@ -38,7 +38,7 @@ a{display:inline-block;margin-top:16px;padding:10px;color:inherit}
 <p id="left" aria-live="polite">7 lunches left</p>
 <div id="list"></div>
 <div class="foot"><img src="dog/crumbs.png" alt=""><p id="tip">Tap a ticket when you use it.<br>Tap again if it was a mistake.</p><p style="margin-top:14px">I love you<br>Sander</p>
-<a href="./">Walk the journey again</a></div>
+<a href="./" target="_top">Walk the journey again</a></div>
 </main>
 <script>
 {
@@ -57,7 +57,7 @@ list.innerHTML=food.map((f,i)=>`<button class="t" id="t${i}" style="--i:${i}" ar
 const paint=()=>{let k=0;for(let i=0;i<P;i++){const b=document.getElementById('t'+i),d=used[i];if(d)k++;b.classList.toggle('used',!!d);b.setAttribute('aria-pressed',!!d);b.querySelector('.n span').textContent=d?'Enjoyed!':'Any workday';if(d)b.querySelector('small').textContent=d}
  const n=P-k;left.textContent=n?`${n} ${n===1?'lunch':'lunches'} left`:'All seven enjoyed!'};
 list.onclick=e=>{const b=e.target.closest('.t');if(!b)return;const i=b.id.slice(1);
- if(used[i])delete used[i];else{const d=new Date;used[i]=d.getMonth()+1+'/'+d.getDate()}
+ if(used[i])delete used[i];else{try{top.snd.fx('stamp')}catch{}const d=new Date;used[i]=d.getMonth()+1+'/'+d.getDate()}
  try{localStorage.setItem(KEY,JSON.stringify(used))}catch{}paint()};
 paint();
 }

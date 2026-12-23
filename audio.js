@@ -59,7 +59,7 @@ const snd = (() => {
       A = new (window.AudioContext || window.webkitAudioContext)(); master = A.createGain(); master.gain.value = .0001; const c = A.createDynamicsCompressor(); c.threshold.value = -13; c.ratio.value = 5; c.attack.value = .004; c.release.value = .2;
       bus = A.createGain(); const f = A.createGain(); f.gain.value = .55; bus.connect(master); f.connect(master); const w=A.createWaveShaper(),k=new Float32Array(1025);for(let i=0;i<1025;i++)k[i]=Math.tanh((i/512-1)*1.25)*.93;w.curve=k;/* soft ceiling: loud hits never crackle */master.connect(c).connect(w).connect(A.destination); fxs = makeFx(A, f) } catch { return false }
     if (A.state !== 'running') A.resume().catch(() => {}); return true };
-  const vol = { love: .62, boss: .4, xmas: .6 };
+  const vol = { love: .34, boss: .27, xmas: .34 };
   // equal-power crossfade, so there is no dip between the two pieces
   const ramp = (g, a, b, s) => { const n = 40, c = new Float32Array(n); for (let i = 0; i < n; i++) { const k = i / (n - 1); c[i] = b > a ? a + (b - a) * Math.sin(k * Math.PI / 2) : b + (a - b) * Math.cos(k * Math.PI / 2) } try { g.gain.cancelScheduledValues(A.currentTime); g.gain.setValueCurveAtTime(c, A.currentTime + .01, s) } catch { g.gain.value = b } };
   const swap = async fade => {

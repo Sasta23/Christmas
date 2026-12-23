@@ -45,7 +45,7 @@ h2{font-size:clamp(34px,9.5vmin,60px)}
 #fx{pointer-events:none}
 #tv{position:fixed;top:0;left:0;right:0;height:var(--yt,0px);background:#150e2b;overflow:hidden}
 #tv iframe,#tv>div{display:block;width:100%;height:100%;border:0}
-#hint{position:absolute;left:50%;top:100px;transform:translateX(-50%);z-index:3;background:#fff;color:#3a2814;border-radius:99px;padding:9px 20px;font-size:18px;white-space:nowrap;box-shadow:0 5px 18px rgba(20,10,30,.4);display:none}#hint.on{display:block}
+#hint{position:absolute;left:50%;top:100px;transform:translateX(-50%);z-index:3;background:#fff;color:#3a2814;border-radius:99px;padding:9px 20px;font-size:18px;width:max-content;max-width:88%;text-align:center;box-shadow:0 5px 18px rgba(20,10,30,.4);display:none}#hint.on{display:block}
 #gifts{position:fixed;inset:var(--yt,0px) 0 0;width:100%;height:calc(100% - var(--yt,0px));border:0;background:#ffd166;opacity:0;transition:opacity .5s}#gifts.on{opacity:1}
 #mus{position:absolute;right:14px;top:44px;width:46px;height:46px;border-radius:50%;border:3px solid #fff;background:var(--red);cursor:pointer;padding:0;box-shadow:0 3px 10px rgba(40,15,20,.3)}
 #mus svg,#spot svg{width:22px;height:22px;fill:#fff;stroke:#fff;stroke-width:2.4;stroke-linecap:round;vertical-align:-4px}#mus .x{display:none}#mus.off{background:#8a7f86}#mus.off .x{display:inline}
@@ -82,7 +82,7 @@ h2{font-size:clamp(34px,9.5vmin,60px)}
 <div id="sp"></div>
 <div id="tv"></div>
 <main id="stage"><canvas id="cv"></canvas><div id="world">
-<div class="i" id="open"><img src="dog/hug.png" alt=""><h1>For Shu</h1><p>From A to B, and everything we found on the way.</p><button id="spot"><svg viewBox="0 0 24 24"><path d="M9 18V5l11-2v13" fill="none"/><circle cx="6.5" cy="18" r="2.5"/><circle cx="17.500" cy="16" r="2.500"/></svg> Play our songs</button><p id="how">A new song starts with every chapter.</p><button id="play">Or play a quiet melody instead</button></div>
+<div class="i" id="open"><img src="dog/hug.png" alt=""><h1>For Shu</h1><p>From A to B, and everything we found on the way.</p><button id="spot"><svg viewBox="0 0 24 24"><path d="M9 18V5l11-2v13" fill="none"/><circle cx="6.5" cy="18" r="2.5"/><circle cx="17.500" cy="16" r="2.500"/></svg> Play our songs</button><p id="how">Our songs, all the way to Point B.</p><button id="play">Or play a quiet melody instead</button></div>
 </div>
 <button id="dog" aria-label="Give the puppy a pat"><img src="dog/walk.png" alt=""></button>
 <canvas id="fx"></canvas><div id="flash"></div><div id="hint"></div><button id="mus" class="off" aria-label="Music on or off"><svg viewBox="0 0 24 24"><path d="M9 18V5l11-2v13" fill="none"/><circle cx="6.5" cy="18" r="2.5"/><circle cx="17.500" cy="16" r="2.500"/><path class="x" d="M3 3l18 18"/></svg></button>
@@ -123,7 +123,9 @@ const story=[
  {s:[54,[55,'stand'],[56,'pillow']]},
 ];
 const flags=['jp','dk','kr','se','th','de'],names={jp:'Japan',dk:'Denmark',kr:'South Korea',se:'Sweden',th:'Thailand',de:'Germany'};
-// our songs: official YouTube videos. One per chapter in this order; the last number is the ending after the boss.
+// our songs: official YouTube videos, played one after another.
+// SWITCH=true changes song with every chapter (ORDER), but YouTube then shows ads at every change.
+const SWITCH=false;
 const SONGS=['PVzSI9PpkXc','JuyQQUqD64c','-q_S27LbNKU','wTc3jXDTNBo'],ORDER=[0,1,2,3,0,1,2,3];
 // the boss: its health is the distance. Every tap hits, she cannot lose.
 const BOSS={name:'Long distance',km:8700,taps:32,intro:'It is blocking the road to Point B!',go:'Tap it! Tap it!',shout:['Video call!','Plane ticket!','One more hug!','Us!'],
@@ -313,13 +315,13 @@ $('#spot').onclick=e=>{e.stopPropagation();sound.set(false);ctx();yt.start();scr
 const yt={on:0,used:0,want:-1,cur:-1,pos:{},vol:100,
   start(){this.on=this.used=1;PH=200;document.documentElement.style.setProperty('--yt',PH+'px');setup();lw=W;lh=H;$('#mus').classList.remove('off');this.since=performance.now();
     if(this.p){this.p.playVideo&&this.p.playVideo();return}
-    if(!this.wait){this.wait=1;const go=()=>{$('#tv').innerHTML='<div id="ytp"></div>';this.cur=Math.max(0,this.want);this.p=new YT.Player('ytp',{width:'100%',height:'100%',videoId:SONGS[this.cur],playerVars:{autoplay:1,playsinline:1,rel:0},events:{onReady:e=>{this.ready=1;e.target.setVolume(100);if(this.on)e.target.playVideo()},
-      onStateChange:e=>{if(e.data===1){this.played=1;this.hint('')}if(e.data===0&&this.on){e.target.seekTo(0);e.target.playVideo()}},onError:()=>this.hint('This video will not play. Try the next chapter!')}})};
+    if(!this.wait){this.wait=1;const go=()=>{$('#tv').innerHTML='<div id="ytp"></div>';this.cur=SWITCH?Math.max(0,this.want):0;this.p=new YT.Player('ytp',{width:'100%',height:'100%',videoId:SONGS[this.cur],playerVars:{autoplay:1,playsinline:1,rel:0},events:{onReady:e=>{this.ready=1;e.target.setVolume(100);if(this.on)e.target.playVideo()},
+      onStateChange:e=>{if(e.data===1){this.played=1;this.hint('')}if(e.data===0&&this.on){this.cur=(this.cur+1)%SONGS.length;e.target.loadVideoById(SONGS[this.cur])}},onError:()=>this.hint('This video will not play. Try the next chapter!')}})};
       if(window.YT&&YT.Player)go();else{window.onYouTubeIframeAPIReady=go;const x=document.createElement('script');x.src='https://www.youtube.com/iframe_api';x.onerror=()=>{this.wait=0;this.stop();sound.set(true)};document.head.append(x)}}
-    setTimeout(()=>{if(this.on&&!this.played)this.hint('Tap the video above to start the music')},4000)},
+    setTimeout(()=>{if(!this.on||this.played)return;let t=0;try{t=this.p.getCurrentTime()}catch{}this.hint(t>0?'Our song starts right after the ad':'Tap the video above to start the music')},4000)},
   stop(){this.on=0;this.hint('');try{this.p&&this.p.pauseVideo()}catch{}PH=0;document.documentElement.style.setProperty('--yt','0px');setup();lw=W;lh=H;$('#mus').classList.add('off')},
   hint(t){const h=$('#hint');h.textContent=t;h.className=t?'on':'';clearTimeout(this.ht);if(t)this.ht=setTimeout(()=>h.className='',9000)},
-  song(i,now){if(i!==this.want){this.want=i;this.at=now}
+  song(i,now){if(!SWITCH)return;if(i!==this.want){this.want=i;this.at=now}
     if(!this.on||!this.ready||!this.played||this.busy||this.want===this.cur||now-this.at<450)return;this.busy=1;const p=this.p;this.pos[this.cur]=p.getCurrentTime();
     this.fade(0,900,()=>{this.cur=this.want;p.loadVideoById({videoId:SONGS[this.cur],startSeconds:this.pos[this.cur]||0});this.fade(100,1500,()=>this.busy=0)})},
   fade(to,ms,done){const from=this.vol,t0=performance.now(),k=setInterval(()=>{const q=Math.min(1,(performance.now()-t0)/ms);this.vol=from+(to-from)*q;try{this.p.setVolume(Math.round(this.vol))}catch{}if(q===1){clearInterval(k);done()}},50)}};

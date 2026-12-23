@@ -28,10 +28,12 @@ h1{font-size:clamp(36px,10.5vw,54px);line-height:1.08;text-wrap:balance}
 .s{position:absolute;right:12px;top:50%;width:80px;height:80px;margin-top:-40px;border:4px solid var(--red);border-radius:50%;color:var(--red);background:rgba(255,255,255,.9);display:grid;place-content:center;text-align:center;font:400 25px/1 "Yusei Magic",cursive;transform:rotate(-13deg) scale(2);opacity:0;transition:transform .28s cubic-bezier(.3,1.5,.5,1),opacity .15s}
 .s small{font-size:14px;margin-top:4px}
 .used .s{opacity:1;transform:rotate(-13deg)}.used svg{opacity:.45}
+#mus{position:fixed;z-index:2;right:14px;top:14px;width:46px;height:46px;border-radius:50%;border:3px solid #fff;background:var(--red);cursor:pointer;padding:0}
+#mus svg{width:22px;height:22px;fill:#fff;stroke:#fff;stroke-width:2.4;stroke-linecap:round;vertical-align:-4px}#mus .x{display:none}#mus.off{background:#8a7f86}#mus.off .x{display:inline}
 .foot{margin-top:24px}.foot img{width:120px;display:block;margin:0 auto 8px}
 a{display:inline-block;margin-top:16px;padding:10px;color:inherit}
 @media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
-</style></head><body><main>
+</style></head><body><button id="mus" class="off" aria-label="Music on or off"><svg viewBox="0 0 24 24"><path d="M9 18V5l11-2v13" fill="none"/><circle cx="6.5" cy="18" r="2.5"/><circle cx="17.5" cy="16" r="2.5"/><path class="x" d="M3 3l18 18"/></svg></button><main>
 <img class="top" src="dog/hug.png" alt="">
 <h1>Seven lunches, on me</h1>
 <p class="lead">Pick any seven days at work, and lunch is my treat. ¥1,500 each time, ¥10,500 in all.</p>
@@ -60,5 +62,12 @@ list.onclick=e=>{const b=e.target.closest('.t');if(!b)return;const i=b.id.slice(
  if(used[i])delete used[i];else{const d=new Date;used[i]=d.getMonth()+1+'/'+d.getDate()}
  try{localStorage.setItem(KEY,JSON.stringify(used))}catch{}paint()};
 paint();
+// music carries on from the journey; if the phone blocks it, the first tap starts it
+const a=new Audio('music.mp3'),m=document.getElementById('mus');a.loop=true;a.volume=.6;let want=false;
+try{want=sessionStorage.getItem('mus')==='1';a.currentTime=+sessionStorage.getItem('pos')||0}catch{}
+const play=()=>a.play().then(()=>m.classList.remove('off')).catch(()=>{});
+if(want)play();
+document.addEventListener('click',e=>{if(e.target.closest('#mus')){want=a.paused;if(want)play();else{a.pause();m.classList.add('off')}try{sessionStorage.setItem('mus',want?1:0)}catch{}}else if(want&&a.paused)play()});
+document.addEventListener('visibilitychange',()=>document.hidden?a.pause():want&&play());
 }
 </script></body></html>

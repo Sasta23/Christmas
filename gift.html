@@ -40,7 +40,7 @@ a{display:inline-block;margin-top:16px;padding:10px;color:inherit}
 <p id="left" aria-live="polite">7 lunches left</p>
 <div id="list"></div>
 <div class="foot"><img src="dog/crumbs.png" alt=""><p id="tip">Tap a ticket when you use it.<br>Tap again if it was a mistake.</p><p style="margin-top:14px">Love, Sander</p>
-<a href="./">Walk the journey again</a></div>
+<a href="./" target="_top">Walk the journey again</a></div>
 </main>
 <script>
 {
@@ -63,9 +63,10 @@ list.onclick=e=>{const b=e.target.closest('.t');if(!b)return;const i=b.id.slice(
  try{localStorage.setItem(KEY,JSON.stringify(used))}catch{}paint()};
 paint();
 // music carries on from the journey; if the phone blocks it, the first tap starts it
-const a=new Audio('music.mp3'),m=document.getElementById('mus');a.loop=true;a.volume=.6;let want=false;
+const a=new Audio('music.mp3'),m=document.getElementById('mus');a.loop=true;a.volume=.6;let want=false;const framed=self!==top;if(framed)m.style.display='none';
 try{want=sessionStorage.getItem('mus')==='1';a.currentTime=+sessionStorage.getItem('pos')||0}catch{}
 const play=()=>a.play().then(()=>m.classList.remove('off')).catch(()=>{});
+if(framed)want=false;
 if(want)play();
 document.addEventListener('click',e=>{if(e.target.closest('#mus')){want=a.paused;if(want)play();else{a.pause();m.classList.add('off')}try{sessionStorage.setItem('mus',want?1:0)}catch{}}else if(want&&a.paused)play()});
 document.addEventListener('visibilitychange',()=>document.hidden?a.pause():want&&play());

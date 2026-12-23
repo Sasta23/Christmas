@@ -17,6 +17,7 @@ main{position:relative}
 .pup{position:relative;width:min(50vw,210px);margin:0 auto 14px}.pup img{display:block;width:100%}.pup svg{position:absolute;overflow:visible;width:41%;left:35%;top:-10%;transform:rotate(-13deg)}
 /* the present */
 #wrap{position:fixed;inset:0;z-index:5;background:#0f3d30;display:flex;flex-direction:column;align-items:center;justify-content:center;touch-action:none;user-select:none;-webkit-user-select:none;transition:opacity .9s,background .4s;overflow:hidden}
+#wrap[hidden]{display:none}
 #wrap.bye{opacity:0;pointer-events:none}
 #wrap h2{font-size:clamp(29px,8.2vmin,48px);line-height:1.12;min-height:2.3em;display:flex;align-items:center;padding:0 24px;text-wrap:balance;position:relative;z-index:3}
 #box{--b:min(74vw,43vh,330px);position:relative;width:var(--b);height:var(--b);margin:calc(var(--b)*.24) 0 calc(var(--b)*.12);cursor:pointer}

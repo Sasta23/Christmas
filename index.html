@@ -44,10 +44,12 @@ h2{font-size:clamp(34px,9.5vmin,60px)}
 @media(max-height:480px){.end img{display:none!important}}
 #fx{pointer-events:none}
 #mus{position:absolute;right:14px;top:44px;width:46px;height:46px;border-radius:50%;border:3px solid #fff;background:var(--red);cursor:pointer;padding:0;box-shadow:0 3px 10px rgba(40,15,20,.3)}
-#mus svg,#play svg{width:22px;height:22px;fill:#fff;stroke:#fff;stroke-width:2.4;stroke-linecap:round;vertical-align:-4px}#mus .x{display:none}#mus.off{background:#8a7f86}#mus.off .x{display:inline}
-#play{font:inherit;color:#fff;background:var(--red);border:3px solid #fff;border-radius:99px;padding:11px 24px;min-height:48px;margin-top:22px;cursor:pointer}
+#mus svg,#spot svg{width:22px;height:22px;fill:#fff;stroke:#fff;stroke-width:2.4;stroke-linecap:round;vertical-align:-4px}#mus .x{display:none}#mus.off{background:#8a7f86}#mus.off .x{display:inline}
+#spot{display:inline-block;color:#fff;background:var(--red);border:3px solid #fff;border-radius:99px;padding:12px 28px;margin-top:20px;font-size:21px;text-decoration:none}
+#open #how{font-size:17px;max-width:17em;margin:12px auto 0;text-wrap:balance}#open #how.ok{animation:nod 1.8s ease-in-out infinite}
+#play{font:inherit;font-size:16px;color:#fff;background:none;border:0;text-decoration:underline;text-underline-offset:4px;min-height:44px;margin-top:6px;padding:6px 12px;cursor:pointer}
 #open .go{margin-top:18px}
-@media(max-height:620px){#open img{width:130px;margin-bottom:10px}#open .go{display:none}}
+@media(max-height:620px){#open img{width:112px;margin-bottom:8px}#open p{margin-top:8px}#spot{margin-top:12px}}
 .boss{color:#fff;text-align:center;user-select:none;-webkit-user-select:none;touch-action:manipulation}
 .boss .hud{position:absolute;top:44px;left:72px;right:72px}
 .boss h2{font-size:clamp(29px,8.4vmin,52px)}
@@ -75,7 +77,7 @@ h2{font-size:clamp(34px,9.5vmin,60px)}
 </style></head><body>
 <div id="sp"></div>
 <main id="stage"><canvas id="cv"></canvas><div id="world">
-<div class="i" id="open"><img src="dog/hug.png" alt=""><h1>For Shu</h1><p>From A to B, and everything we found on the way.</p><button id="play"><svg viewBox="0 0 24 24"><path d="M9 18V5l11-2v13" fill="none"/><circle cx="6.5" cy="18" r="2.5"/><circle cx="17.500" cy="16" r="2.500"/></svg> Start with music</button><p class="go">or just scroll to start walking</p></div>
+<div class="i" id="open"><img src="dog/hug.png" alt=""><h1>For Shu</h1><p>From A to B, and everything we found on the way.</p><a id="spot" href="https://open.spotify.com/playlist/5hiORxoegHyYif9EiutoBy" target="_blank" rel="noopener"><svg viewBox="0 0 24 24"><path d="M9 18V5l11-2v13" fill="none"/><circle cx="6.5" cy="18" r="2.5"/><circle cx="17.500" cy="16" r="2.500"/></svg> Play our songs</a><p id="how">Press play in Spotify, then come back here and scroll.</p><button id="play">No Spotify? Use the journey music</button></div>
 </div>
 <button id="dog" aria-label="Give the puppy a pat"><img src="dog/walk.png" alt=""></button>
 <canvas id="fx"></canvas><div id="flash"></div><button id="mus" class="off" aria-label="Music on or off"><svg viewBox="0 0 24 24"><path d="M9 18V5l11-2v13" fill="none"/><circle cx="6.5" cy="18" r="2.5"/><circle cx="17.500" cy="16" r="2.500"/><path class="x" d="M3 3l18 18"/></svg></button>
@@ -180,7 +182,7 @@ function build(){
   let fi=0;const flag=(x,y,z=1)=>{if(fi>=poles.length)return;const e=poles[fi++],h=Math.max(50,u*.17)*z,b=e.firstChild,m=e.lastChild;b.style.height=h+'px';m.style.width=h*.78+'px';m.style.height=h*.56+'px';m.style.bottom=h*.42+'px';
     put({el:e},x,y,0,h,{k:'flag'})};
   // opening
-  flag(-u*.33,H*.4);flag(u*.36,H*.36);
+  flag(-u*.38,H*(H<620?.475:.42));flag(u*.3,H*(H<620?.47:.42));
   put({el:$('#open')},0,-H*.07,Math.min(W*.86,460),0,{k:'text'});
   hold(H*.12);foot(.46);
   const walk=(h,below,fn)=>{ // one stop on the winding trail
@@ -297,9 +299,10 @@ let AC;const ctx=()=>{try{AC=AC||new(window.AudioContext||window.webkitAudioCont
 const tone=(f0,f1,d,g,type='triangle',at=0)=>{if(!sound.on||!AC)return;const t=AC.currentTime+at,o=AC.createOscillator(),a=AC.createGain();o.type=type;o.frequency.setValueAtTime(f0,t);o.frequency.exponentialRampToValueAtTime(Math.max(20,f1),t+d);a.gain.setValueAtTime(.0001,t);a.gain.exponentialRampToValueAtTime(g,t+.008);a.gain.exponentialRampToValueAtTime(.0001,t+d);o.connect(a).connect(AC.destination);o.start(t);o.stop(t+d+.02)};
 const scale=[0,2,4,7,9],nt=i=>392*2**((scale[i%5]+12*(i/5|0))/12);
 const sfx={hit(n){tone(190,48,.16,.4,'sine');tone(nt(n%13),nt(n%13),.24,.13)},big(k){tone(150,34,.42,.55,'sine');[0,2,4,7].forEach((d,i)=>tone(nt(i+k),nt(i+k),.3,.13,'triangle',i*.055))},roar(){tone(120,42,.95,.28,'sawtooth');tone(88,36,1.05,.3,'square')},fall(){tone(300,1700,1.45,.09,'sine')},win(){tone(110,28,.9,.6,'sine');[0,2,3,5,7,8,10].forEach((d,i)=>tone(nt(d),nt(d),.55,.14,'triangle',.1+i*.1))}};
-$('#mus').onclick=e=>{e.stopPropagation();touched=1;sound.set(!sound.on)};let touched=0;
-$('#play').onclick=e=>{e.stopPropagation();touched=1;sound.set(true);scrollTo({top:H*.95,behavior:calm?'auto':'smooth'})};
-document.addEventListener('click',()=>{if(!touched){touched=1;sound.set(true)}else if(sound.on){ctx();sound.play()}});
+$('#mus').onclick=e=>{e.stopPropagation();sound.set(!sound.on)};
+$('#play').onclick=e=>{e.stopPropagation();sound.set(true);scrollTo({top:H*.95,behavior:calm?'auto':'smooth'})};
+$('#spot').onclick=e=>{e.stopPropagation();sound.set(false);const h=$('#how');setTimeout(()=>{h.textContent='Music playing? Scroll to start walking!';h.className='ok'},900)};
+document.addEventListener('click',()=>{if(sound.on){ctx();sound.play()}});
 document.addEventListener('visibilitychange',()=>document.hidden?sound.a.forEach(a=>a.pause()):sound.play());
 stage.addEventListener('pointerdown',e=>{if(e.target.closest('#mus,#gift'))return;attack(e.clientX,e.clientY)});
 addEventListener('keydown',e=>{if((e.key===' '||e.key==='Enter')&&F.ready&&!F.won&&!(e.target.closest&&e.target.closest('#mus'))){e.preventDefault();if(!e.repeat)attack(W/2,H*.47)}});

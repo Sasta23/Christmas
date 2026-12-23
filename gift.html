@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8">
+<title>Seven lunches for Shu</title>
+<meta name="robots" content="noindex,nofollow">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="icon" href="dog/hug.png"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Klee+One:wght@400;600&family=Yusei+Magic&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light;--ink:#3a2814;--red:#c93f3a}
+*{box-sizing:border-box;margin:0}
+body{background:#ffd166;color:var(--ink);font:600 18px/1.45 "Klee One","Comic Sans MS",cursive;text-align:center;padding:34px 16px 44px;-webkit-tap-highlight-color:transparent;animation:in .6s}
+@keyframes in{from{opacity:0}}
+main{max-width:520px;margin:auto}
+.top{width:min(48vw,200px);display:block;margin:0 auto 16px}
+h1,h2,.n b,.v{font-family:"Yusei Magic","Klee One",cursive;font-weight:400}
+h1{font-size:clamp(36px,10.5vw,54px);line-height:1.08;text-wrap:balance}
+.lead{margin:14px auto 26px;max-width:21em;text-wrap:balance}
+#left{font:400 22px/1.2 "Yusei Magic",cursive;margin-bottom:14px}
+.t{--n:11px;overflow:hidden;position:relative;display:grid;grid-template-columns:92px 1fr auto;align-items:center;gap:4px;width:100%;min-height:98px;margin-bottom:12px;padding:8px 20px 8px 8px;border:0;background:#fff;color:inherit;font:inherit;text-align:left;cursor:pointer;border-radius:10px;
+ -webkit-mask:radial-gradient(circle var(--n) at 104px 0,#0000 98%,#000) top/100% 51% no-repeat,radial-gradient(circle var(--n) at 104px 100%,#0000 98%,#000) bottom/100% 51% no-repeat;mask:radial-gradient(circle var(--n) at 104px 0,#0000 98%,#000) top/100% 51% no-repeat,radial-gradient(circle var(--n) at 104px 100%,#0000 98%,#000) bottom/100% 51% no-repeat;
+ animation:drop .55s cubic-bezier(.2,1.2,.4,1) both;animation-delay:calc(var(--i)*.09s + .25s)}
+@keyframes drop{from{opacity:0;transform:translateY(46px) rotate(3deg)}}
+.t:after{content:"";position:absolute;left:103px;top:15px;bottom:15px;border-left:2px dashed #d9b98c}
+.t svg{width:78px;height:78px;stroke:var(--ink);stroke-width:3.2;stroke-linejoin:round;stroke-linecap:round}
+.n{padding-left:20px;line-height:1.25}.n b{display:block;font-size:24px}.n span{font-size:16px}
+.v{font-size:22px}
+.t:focus-visible,a:focus-visible{outline:4px solid var(--red);outline-offset:-4px}
+.s{position:absolute;right:12px;top:50%;width:80px;height:80px;margin-top:-40px;border:4px solid var(--red);border-radius:50%;color:var(--red);background:rgba(255,255,255,.9);display:grid;place-content:center;text-align:center;font:400 25px/1 "Yusei Magic",cursive;transform:rotate(-13deg) scale(2);opacity:0;transition:transform .28s cubic-bezier(.3,1.5,.5,1),opacity .15s}
+.s small{font-size:14px;margin-top:4px}
+.used .s{opacity:1;transform:rotate(-13deg)}.used svg{opacity:.45}
+.foot{margin-top:24px}.foot img{width:120px;display:block;margin:0 auto 8px}
+a{display:inline-block;margin-top:16px;padding:10px;color:inherit}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+</style></head><body><main>
+<img class="top" src="dog/hug.png" alt="">
+<h1>Seven lunches, on me</h1>
+<p class="lead">Pick any seven days at work, and lunch is my treat. ¥1,500 each time, ¥10,500 in all.</p>
+<p id="left" aria-live="polite">7 lunches left</p>
+<div id="list"></div>
+<div class="foot"><img src="dog/crumbs.png" alt=""><p id="tip">Tap a ticket when you use it.<br>Tap again if it was a mistake.</p><p style="margin-top:14px">Love, Sander</p>
+<a href="./">Walk the journey again</a></div>
+</main>
+<script>
+{
+const P=7, KEY='shu-lunches';
+const food=[
+ '<path fill="#fff" d="M40 12c6 0 10 6 26 38 4 9 0 15-8 15H22c-8 0-12-6-8-15C30 18 34 12 40 12z"/><path fill="#2f4030" d="M29 45h22v20H29z"/>',
+ '<path fill="#fff3d6" d="M10 38c8-7 52-7 60 0z"/><path fill="#e2574f" d="M8 38h64c-1 16-10 27-20 29H28C18 65 9 54 8 38z"/><circle cx="32" cy="33" r="8" fill="#fff"/><circle cx="32" cy="33" r="3" fill="#ffb52e" stroke="none"/><path fill="none" d="M50 34L66 8M57 35L73 13"/>',
+ '<rect x="9" y="17" width="62" height="46" rx="7" fill="#c93f3a"/><rect x="15" y="23" width="24" height="34" rx="3" fill="#fff"/><circle cx="27" cy="40" r="4" fill="#e2574f"/><rect x="43" y="23" width="22" height="15" rx="3" fill="#ffd166"/><rect x="43" y="42" width="22" height="15" rx="3" fill="#8cbf5a"/>',
+ '<path fill="#f5cd8e" d="M12 58L40 14l28 44z"/><path fill="#fff" d="M22 52l18-28 18 28z"/><path fill="none" stroke="#6da544" d="M24 50c5-5 8 3 13-1s8 3 18 0"/><path fill="#f5cd8e" d="M12 58h56v8H12z"/>',
+ '<ellipse cx="40" cy="46" rx="33" ry="19" fill="#fff"/><path fill="#b8702d" d="M41 32c16-1 24 7 24 14S54 60 40 59c-6-8 5-15 1-27z"/><path fill="#fffbe9" d="M40 32c5 11-6 18-1 27-14 0-23-6-23-13s9-14 24-14z"/><circle cx="52" cy="45" r="3.5" fill="#f08a3c"/>',
+ '<rect x="11" y="42" width="58" height="19" rx="9" fill="#fff"/><path fill="#ff9a7a" d="M8 40c6-15 52-19 64-3 1 7-6 9-13 8-16-3-28-2-41 2-6 1-11-2-10-7z"/><path fill="none" stroke="#fff" d="M25 33l6 8M39 30l5 8M53 30l4 7"/>',
+ '<path fill="#f7dc8a" d="M23 28h34l8 32H15z"/><path fill="#9a5420" d="M23 28c0-9 34-9 34 0l3 10c-7 6-9-1-15 2s-9 4-13 0-8 2-12-1z"/><path fill="#fff" d="M8 60h64c-3 7-8 8-14 8H22c-6 0-11-1-14-8z"/><circle cx="40" cy="17" r="5" fill="#e2574f"/>'];
+let used={};try{used=JSON.parse(localStorage.getItem(KEY))||{}}catch{}
+const list=document.getElementById('list'),left=document.getElementById('left');
+list.innerHTML=food.map((f,i)=>`<button class="t" id="t${i}" style="--i:${i}" aria-pressed="false"><svg viewBox="0 0 80 80" aria-hidden="true">${f}</svg><span class="n"><b>Lunch ${i+1}</b><span>Any workday</span></span><span class="v">¥1,500</span><span class="s" lang="ja" aria-hidden="true">完食<small></small></span></button>`).join('');
+const paint=()=>{let k=0;for(let i=0;i<P;i++){const b=document.getElementById('t'+i),d=used[i];if(d)k++;b.classList.toggle('used',!!d);b.setAttribute('aria-pressed',!!d);b.querySelector('.n span').textContent=d?'Enjoyed!':'Any workday';if(d)b.querySelector('small').textContent=d}
+ const n=P-k;left.textContent=n?`${n} ${n===1?'lunch':'lunches'} left`:'All seven enjoyed!'};
+list.onclick=e=>{const b=e.target.closest('.t');if(!b)return;const i=b.id.slice(1);
+ if(used[i])delete used[i];else{const d=new Date;used[i]=d.getMonth()+1+'/'+d.getDate()}
+ try{localStorage.setItem(KEY,JSON.stringify(used))}catch{}paint()};
+paint();
+}
+</script></body></html>

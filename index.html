@@ -34,12 +34,14 @@ h2{font-size:clamp(34px,9.5vmin,60px)}
 @keyframes wave{0%,100%{transform:skewY(-4deg) scaleX(1)}50%{transform:skewY(5deg) scaleX(.93)}}
 #dog{position:absolute;left:0;top:0;will-change:transform;border:0;background:none;padding:0;cursor:pointer;touch-action:manipulation}
 #dog img{display:block;width:100%;pointer-events:none}
-#dog:focus-visible,button:focus-visible{outline:3px solid var(--red);outline-offset:4px;border-radius:12px}
+#dog:focus-visible,a:focus-visible{outline:3px solid var(--red);outline-offset:4px;border-radius:12px}
 .h{position:absolute;left:0;top:0;pointer-events:none;width:24px;fill:var(--red);stroke:#fff;stroke-width:2.5;paint-order:stroke}
 #bar{position:absolute;left:18px;right:18px;top:12px;height:24px;display:flex;align-items:center;gap:9px;font:400 18px/1 "Yusei Magic",cursive;color:#fff;text-shadow:0 1px 5px rgba(40,15,20,.55)}
 #bar div{flex:1;height:4px;border-radius:4px;background:rgba(255,255,255,.5);box-shadow:0 1px 5px rgba(40,15,20,.25)}
 #bar i{display:block;height:100%;width:100%;border-radius:4px;background:var(--red);transform-origin:0 0}
-#again{font:inherit;color:#fff;background:var(--red);border:3px solid #fff;border-radius:99px;padding:10px 24px;min-height:48px;margin-top:20px;cursor:pointer}
+#gift{display:inline-block;color:#fff;background:#c93f3a;border:3px solid #fff;border-radius:99px;padding:13px 22px;margin-top:20px;font-size:19px;text-decoration:none;box-shadow:0 6px 18px rgba(90,20,20,.3);animation:beat 1.6s ease-in-out infinite}
+#veil{position:fixed;inset:0;background:#ffd166;opacity:0;pointer-events:none;transition:opacity .55s}#veil.on{opacity:1}
+@media(max-height:480px){.end img{display:none!important}}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
 </style></head><body>
 <div id="sp"></div>
@@ -47,7 +49,7 @@ h2{font-size:clamp(34px,9.5vmin,60px)}
 <div class="i" id="open"><img src="dog/hug.png" alt=""><h1>For Shu</h1><p>From A to B, and everything we found on the way.</p><p class="go">Scroll to start walking</p></div>
 </div>
 <button id="dog" aria-label="Give the puppy a pat"><img src="dog/walk.png" alt=""></button>
-<div id="bar" aria-hidden="true">A<div><i></i></div>B</div></main>
+<div id="bar" aria-hidden="true">A<div><i></i></div>B</div></main><div id="veil"></div>
 <script>
 {
 /* ---------- THE STORY: change anything here ---------- */
@@ -112,7 +114,7 @@ const heart=make('<div id="heart"></div>'),rows=['011101110','111111111','111111
 rows.forEach((r,y)=>[...r].forEach((c,x)=>c==='1'&&cells.push([x,y])));
 const tiles=cells.map((c,i)=>{const t=document.createElement('div');t.className='t';t.style.backgroundPosition=`${i%8/7*100}% ${(i>>3)/6*100}%`;heart.firstChild.append(t);return t});
 const fin=make('<h2></h2>','end');fin.firstChild.textContent=endTitle;
-const last=make(`<img src="dog/hearts.png" alt=""><h2 lang="ja">大好き</h2>${letter.map(()=>'<p></p>').join('')}<p class="by"></p><button id="again">Walk it again</button>`,'end');
+const last=make(`<img src="dog/hearts.png" alt=""><h2 lang="ja">大好き</h2>${letter.map(()=>'<p></p>').join('')}<p class="by"></p><a id="gift" href="gift.html">Press here to get your gifts</a>`,'end');
 last.querySelectorAll('p').forEach((p,i)=>p.textContent=letter[i]||'Love, '+FROM);
 $('#open h1').textContent='For '+NAME;
 
@@ -166,7 +168,7 @@ function build(){
   tiles.forEach(e=>{e.style.width=e.style.height=z*.93+'px'});heart.firstChild.style.cssText=`width:${hs}px;height:${hs}px`;
   put({el:heart},cx,y-H*.155,hs,hs,{k:'heart',a,z});
   put({el:fin},cx,y+H*.185,Math.min(W*.9,560),0,{k:'fin',a:a+H*1.5});
-  wy=y+H/2;const y2=wy+H*.42;D.push([at(y2)-H*.4,cx,y2]);go(cx,y2);D.push([t,cx,y2+H*.46]);
+  wy=y+H/2;const y2=wy+H*.42;D.push([at(y2)-H*.4,cx,y2]);go(cx,y2);D.push([t,cx+(H<480?W*.3:0),y2+H*.46]);
   put({el:last},cx,y2-H*.1,Math.min(W*.86,480),0,{k:'text'});
   fi=26;[[-.4,-.13],[.34,-.13],[-.42,.45],[-.24,.46],[.16,.46],[.34,.45]].forEach(([a,b])=>flag(cx+a*Math.min(W,760),y2+H*b));
   T=t;N=Math.ceil(T/STEP)+2;
@@ -263,7 +265,8 @@ const setup=()=>{const f=T?scrollY/T:0;build();marks=[...chaps.slice(0,-1).map(c
 setup();v=prev=scrollY;let lw=W,lh=H;
 addEventListener('resize',()=>{const w=stage.clientWidth,h=stage.clientHeight;if(w!==lw||Math.abs(h-lh)>130){lw=w;lh=h;setup()}});
 dog.onclick=()=>{jump=1;burst(dogAt[0],dogAt[1]-DW*.8,6)};
-$('#again').onclick=()=>{seen.clear();scrollTo({top:0})};
+$('#gift').onclick=e=>{if(e.metaKey||e.ctrlKey)return;e.preventDefault();burst(W/2,H*.6,9);$('#veil').className='on';setTimeout(()=>location.href='gift.html',calm?0:600)};
+addEventListener('pageshow',()=>$('#veil').className='');
 // fetch the rest quietly, in order, so nothing pops in later
 addEventListener('load',async()=>{for(const o of items)if(o.img){load(o);await new Promise(f=>o.img.complete?f():(o.img.onload=o.img.onerror=f))}});
 const loop=n=>{draw(n);requestAnimationFrame(loop)};requestAnimationFrame(loop);

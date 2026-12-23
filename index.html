@@ -373,7 +373,7 @@ function draw(now){
   dogAt=[p[0]+X0,p[1]+Y0];const dh=DW*1.06;
   dog.style.transform=`translate3d(${(dogAt[0]-DW/2).toFixed(1)}px,${(dogAt[1]-dh-bob).toFixed(1)}px,0) rotate(${(Math.sin(hop)*7*lift).toFixed(2)}deg)`;
   dog.firstChild.style.transform=`scale(${(Math.abs(face)<.12?.12*Math.sign(face||1):face).toFixed(3)},${br.toFixed(3)})`;dog.firstChild.style.transformOrigin='50% 100%';
-  fight(now,dt);snd.to(!F.won&&v>TB-H*.55?'boss':'love',F.won?3.2:v>TB-H?1.1:2.4,F.won?55.65:0);
+  fight(now,dt);snd.to($('#gifts')?'xmas':!F.won&&v>TB-H*.55?'boss':'love',F.won?3.2:v>TB-H?1.1:2.4,F.won&&!$('#gifts')?55.65:0);
   bar.style.transform=`scaleX(${(v/T).toFixed(4)})`;
   for(const m of marks)if(!seen.has(m)&&v>=m&&v<m+H*.5){seen.add(m);jump=.5;if(m===marks[marks.length-1])snd.fx('heart');else if(chaps.some(c=>c.t===m)&&m>H*.8)snd.fx('chime');burst(dogAt[0],dogAt[1]-DW*.8,m===marks[marks.length-1]?9:4)}
 }

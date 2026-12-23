@@ -25,6 +25,10 @@ const makeFx = (A, out) => {
     go() { [69, 74, 78, 81, 86].forEach((m, i) => bell(m, .1, i * .07)) },
     heart() { [50, 57, 62, 66, 69, 74, 78, 81, 86, 90].forEach((m, i) => bell(m, .08, i * .13, 2.2)) },
     stamp() { tone(170, 55, .14, .6); noise('lowpass', 1800, 300, .09, .35); bell(86, .07, .09, .8); bell(93, .06, .17, .9) },
+    ribbon() { noise('bandpass', 700, 4800, .45, .3, { atk: .12, q: 1.4 }); [74, 79, 83, 86, 91].forEach((m, i) => bell(m, .07, i * .05, .8)) },
+    tear() { const d = .09 + Math.random() * .1; noise('bandpass', 2600 + Math.random() * 1800, 1300, d, .55, { q: .7 }); for (let i = 0; i < 5; i++) noise('highpass', 3200, 5200, .014, .3, { at: Math.random() * d }) },
+    sleigh(n = 6) { for (let i = 0; i < n; i++) for (const f of [4200, 5130, 6270, 7400]) tone(f, f * .99, .16, .03, { at: i * .16 }) },
+    lid() { tone(180, 620, .16, .5); noise('lowpass', 2400, 400, .14, .4); [60, 64, 67, 72, 76, 79, 84, 88, 91, 96].forEach((m, i) => bell(m, .09, .1 + i * .06, 2)); [48, 60, 64, 67, 72].forEach(m => brass(m, 1.5, .07, .25)); this.sleigh(9) },
     roar() {
       noise('lowpass', 420, 45, 2.4, 1, { atk: .05 });                                                     // thunder
       tone(112, 44, 1.5, .5, { type: 'sawtooth', lp: 760, vib: 17, rate: 27, atk: .12 }); tone(84, 36, 1.6, .5, { type: 'sawtooth', lp: 520, vib: 12, rate: 21, atk: .12 });
@@ -46,7 +50,7 @@ const makeFx = (A, out) => {
 };
 const snd = (() => {
   let A, master, bus, fxs, on = false, asked = false, want = 'love', from = 0, cur = null; const raw = {}, dec = {};
-  const files = { love: ['music.mp3', 83.478261], boss: ['boss.mp3', 25.263158] };
+  const files = { love: ['music.mp3', 83.478261], boss: ['boss.mp3', 25.263158], xmas: ['xmas.mp3', 54] };
   const get = n => raw[n] = raw[n] || fetch(files[n][0]).then(r => { if (!r.ok) throw r.status; return r.arrayBuffer() }).catch(() => { raw[n] = null });
   const decode = n => dec[n] = dec[n] || Promise.resolve(get(n)).then(b => b && new Promise((y, x) => A.decodeAudioData(b.slice(0), y, x))).catch(() => { dec[n] = null });
   const init = () => {
@@ -55,7 +59,7 @@ const snd = (() => {
       A = new (window.AudioContext || window.webkitAudioContext)(); master = A.createGain(); master.gain.value = .0001; const c = A.createDynamicsCompressor(); c.threshold.value = -13; c.ratio.value = 5; c.attack.value = .004; c.release.value = .2;
       bus = A.createGain(); const f = A.createGain(); f.gain.value = .55; bus.connect(master); f.connect(master); const w=A.createWaveShaper(),k=new Float32Array(1025);for(let i=0;i<1025;i++)k[i]=Math.tanh((i/512-1)*1.25)*.93;w.curve=k;/* soft ceiling: loud hits never crackle */master.connect(c).connect(w).connect(A.destination); fxs = makeFx(A, f) } catch { return false }
     if (A.state !== 'running') A.resume().catch(() => {}); return true };
-  const vol = { love: .62, boss: .4 };
+  const vol = { love: .62, boss: .4, xmas: .6 };
   // equal-power crossfade, so there is no dip between the two pieces
   const ramp = (g, a, b, s) => { const n = 40, c = new Float32Array(n); for (let i = 0; i < n; i++) { const k = i / (n - 1); c[i] = b > a ? a + (b - a) * Math.sin(k * Math.PI / 2) : b + (a - b) * Math.cos(k * Math.PI / 2) } try { g.gain.cancelScheduledValues(A.currentTime); g.gain.setValueCurveAtTime(c, A.currentTime + .01, s) } catch { g.gain.value = b } };
   const swap = async fade => {
@@ -70,7 +74,7 @@ const snd = (() => {
     fx(n, ...a) { if (on && A && A.state === 'running') try { fxs[n](...a) } catch {} },
     duck(to, s) { if (on && A) { const t = A.currentTime; bus.gain.cancelScheduledValues(t); bus.gain.setTargetAtTime(to, t, .03); bus.gain.setTargetAtTime(1, t + s, .35) } } };
   document.addEventListener('visibilitychange', () => { if (A && on) document.hidden ? A.suspend() : A.resume() });
-  addEventListener('load', () => { get('love'); get('boss') });
+  addEventListener('load', () => { get('love'); get('boss'); get('xmas') });
   return api;
 })();
 window.snd = snd;

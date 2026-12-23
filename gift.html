@@ -1,6 +1,6 @@
 <!DOCTYPE html>
 <html lang="en"><head><meta charset="utf-8">
-<title>Seven lunches for Shu</title>
+<title>Happy Christmas, Shu</title>
 <meta name="robots" content="noindex,nofollow">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <link rel="icon" href="dog/hug.png"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -8,37 +8,71 @@
 <style>
 :root{color-scheme:light;--ink:#3a2814;--red:#c93f3a}
 *{box-sizing:border-box;margin:0}
-body{background:#ffd166;color:var(--ink);font:600 18px/1.45 "Klee One","Comic Sans MS",cursive;text-align:center;padding:34px 16px 44px;-webkit-tap-highlight-color:transparent;animation:in .6s}
-@keyframes in{from{opacity:0}}
+body{background:#8f1a2b;color:#fff;font:600 18px/1.45 "Klee One","Comic Sans MS",cursive;text-align:center;padding:76px 16px 44px;-webkit-tap-highlight-color:transparent;overflow-x:hidden}
+body.shut{overflow:hidden;height:100vh}
+#snow{position:fixed;inset:0;width:100%;height:100%;pointer-events:none}
+main{position:relative}
+.lights{position:absolute;left:0;top:0;width:100%;height:64px;overflow:visible;pointer-events:none}
+.lights circle{animation:glow 1.6s ease-in-out infinite alternate}.lights circle:nth-of-type(even){animation-delay:-1.6s}@keyframes glow{from{opacity:.45}}
+.pup{position:relative;width:min(50vw,210px);margin:0 auto 14px}.pup img{display:block;width:100%}.pup svg{position:absolute;overflow:visible;width:41%;left:35%;top:-10%;transform:rotate(-13deg)}
+/* the present */
+#wrap{position:fixed;inset:0;z-index:5;background:#0f3d30;display:flex;flex-direction:column;align-items:center;justify-content:center;touch-action:none;user-select:none;-webkit-user-select:none;transition:opacity .9s,background .4s;overflow:hidden}
+#wrap.bye{opacity:0;pointer-events:none}
+#wrap h2{font-size:clamp(29px,8.2vmin,48px);line-height:1.12;min-height:2.3em;display:flex;align-items:center;padding:0 24px;text-wrap:balance;position:relative;z-index:3}
+#box{--b:min(74vw,43vh,330px);position:relative;width:var(--b);height:var(--b);margin:calc(var(--b)*.24) 0 calc(var(--b)*.12);cursor:pointer}
+#box.nudge{animation:nudge 1.5s ease-in-out infinite}@keyframes nudge{0%,60%,100%{transform:rotate(0)}70%{transform:rotate(-3deg) scale(1.02)}80%{transform:rotate(3deg) scale(1.02)}90%{transform:rotate(-1.5deg)}}
+.in{position:absolute;inset:14% 3% 0;background:#d9a566;border:4px solid #3a2814;border-radius:6px 6px 12px 12px;display:grid;place-items:center;overflow:hidden}
+.in span{font:400 calc(var(--b)*.12)/1.1 "Yusei Magic",cursive;color:#3a2814}
+.lid{position:absolute;left:-1%;right:-1%;top:0;height:19%;background:#e8b878;border:4px solid #3a2814;border-radius:8px;z-index:1}
+#paper{position:absolute;inset:0;width:100%;height:100%;z-index:2;filter:drop-shadow(0 12px 16px rgba(0,0,0,.35))}
+#bow{position:absolute;inset:0;width:100%;height:100%;overflow:visible;z-index:3;stroke:#7a4a05;stroke-width:3;stroke-linejoin:round}
+#bow g{transform-box:fill-box;transform-origin:50% 100%;transition:transform .8s cubic-bezier(.5,-.3,.6,1),opacity .55s .3s}
+#bow .rv,#bow .rh{transform-origin:50% 50%}
+.s1 #bow .l{transform:translate(-120%,40%) rotate(-150deg);opacity:0}.s1 #bow .r{transform:translate(120%,40%) rotate(150deg);opacity:0}.s1 #bow .k{transform:translateY(-240%) scale(.2);opacity:0}.s1 #bow .rv{transform:translateY(130%);opacity:0}.s1 #bow .rh{transform:translateX(-130%);opacity:0}
+#jump{position:absolute;left:16%;width:68%;bottom:20%;z-index:0;opacity:0;transform:translateY(40%)}
+.s3 .lid{transform:translate(70%,-420%) rotate(230deg);opacity:0;transition:transform 1.1s cubic-bezier(.2,.8,.5,1),opacity .4s .7s}
+.s3 #jump{opacity:1;transform:translateY(-39%);transition:transform .8s cubic-bezier(.2,1.6,.4,1) .1s,opacity .1s .1s}
+.s3 .in{z-index:1}
+#rays{position:absolute;left:50%;top:46%;width:240vmax;height:240vmax;margin:-120vmax;background:repeating-conic-gradient(#ffd166 0 9deg,#ffe39a 9deg 18deg);opacity:0;pointer-events:none;-webkit-mask:radial-gradient(#000 0,#000 14%,#0000 46%);mask:radial-gradient(#000 0,#000 14%,#0000 46%)}
+.s3 #rays{opacity:.9;transition:opacity .5s;animation:spin 40s linear infinite}@keyframes spin{to{transform:rotate(360deg)}}
+.s3{background:#ffdf8a!important}.s3 h2{color:#8f1a2b;font-size:clamp(34px,10.4vmin,64px)!important;top:-6.5vh;animation:big .8s cubic-bezier(.2,1.6,.4,1) both}@keyframes big{from{transform:scale(.2);opacity:0}}
 main{max-width:520px;margin:auto}
-.top{width:min(48vw,200px);display:block;margin:0 auto 16px}
 h1,h2,.n b,.v{font-family:"Yusei Magic","Klee One",cursive;font-weight:400}
-h1{font-size:clamp(36px,10.5vw,54px);line-height:1.08;text-wrap:balance}
+h1{font-size:clamp(36px,10.4vw,60px);line-height:1.06;text-wrap:balance;color:#ffe39a}
+.sub{font:400 clamp(25px,7vw,34px)/1.2 "Yusei Magic",cursive;margin-top:20px}
 .lead{margin:14px auto 26px;max-width:21em;text-wrap:balance}
 #left{font:400 22px/1.2 "Yusei Magic",cursive;margin-bottom:14px}
-.t{--n:11px;overflow:hidden;position:relative;display:grid;grid-template-columns:92px 1fr auto;align-items:center;gap:4px;width:100%;min-height:98px;margin-bottom:12px;padding:8px 20px 8px 8px;border:0;background:#fff;color:inherit;font:inherit;text-align:left;cursor:pointer;border-radius:10px;
+.t{--n:11px;overflow:hidden;position:relative;display:grid;grid-template-columns:82px 1fr auto;align-items:center;gap:4px;width:100%;min-height:98px;margin-bottom:12px;padding:8px 18px 8px 18px;border:0;background:linear-gradient(#fff,#fff) 12px 0/100% 100% no-repeat,repeating-linear-gradient(135deg,#d8323f 0 8px,#fff 8px 16px);color:var(--ink);font:inherit;text-align:left;cursor:pointer;border-radius:10px;
  -webkit-mask:radial-gradient(circle var(--n) at 104px 0,#0000 98%,#000) top/100% 51% no-repeat,radial-gradient(circle var(--n) at 104px 100%,#0000 98%,#000) bottom/100% 51% no-repeat;mask:radial-gradient(circle var(--n) at 104px 0,#0000 98%,#000) top/100% 51% no-repeat,radial-gradient(circle var(--n) at 104px 100%,#0000 98%,#000) bottom/100% 51% no-repeat;
- animation:drop .55s cubic-bezier(.2,1.2,.4,1) both;animation-delay:calc(var(--i)*.09s + .25s)}
+ }
+body.open .t{animation:drop .55s cubic-bezier(.2,1.2,.4,1) both;animation-delay:calc(var(--i)*.1s + .5s)}
 @keyframes drop{from{opacity:0;transform:translateY(46px) rotate(3deg)}}
 .t:after{content:"";position:absolute;left:103px;top:15px;bottom:15px;border-left:2px dashed #d9b98c}
-.t svg{width:78px;height:78px;stroke:var(--ink);stroke-width:3.2;stroke-linejoin:round;stroke-linecap:round}
+.t svg{width:74px;height:74px;stroke:var(--ink);stroke-width:3.2;stroke-linejoin:round;stroke-linecap:round}
 .n{padding-left:20px;line-height:1.25}.n b{display:block;font-size:24px}.n span{font-size:16px}
 .v{font-size:22px}
-.t:focus-visible,a:focus-visible{outline:4px solid var(--red);outline-offset:-4px}
+.t:focus-visible,a:focus-visible,#box:focus-visible{outline:4px solid #ffd166;outline-offset:-4px}
 .s{position:absolute;right:12px;top:50%;width:80px;height:80px;margin-top:-40px;border:4px solid var(--red);border-radius:50%;color:var(--red);background:rgba(255,255,255,.9);display:grid;place-content:center;text-align:center;font:400 25px/1 "Yusei Magic",cursive;transform:rotate(-13deg) scale(2);opacity:0;transition:transform .28s cubic-bezier(.3,1.5,.5,1),opacity .15s}
 .s small{font-size:14px;margin-top:4px}
 .used .s{opacity:1;transform:rotate(-13deg)}.used svg{opacity:.45}
 .foot{margin-top:24px}.foot img{width:120px;display:block;margin:0 auto 8px}
 a{display:inline-block;margin-top:16px;padding:10px;color:inherit}
 @media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
-</style></head><body><main>
-<img class="top" src="dog/hug.png" alt="">
-<h1>Seven lunches, on me</h1>
+</style></head><body><canvas id="snow"></canvas><svg class="lights" preserveAspectRatio="none"></svg>
+<div id="wrap" hidden><div id="rays"></div><h2 aria-live="polite">Pull the bow!</h2>
+<div id="box" class="nudge" role="button" tabindex="0" aria-label="Unwrap the present"><img id="jump" src="dog/hug.png" alt=""><div class="in"><span>For Shu</span></div><div class="lid"></div><canvas id="paper"></canvas>
+<svg id="bow" viewBox="0 0 300 300"><g class="rv"><path fill="#ffc83d" d="M134 0h32v300h-32z"/></g><g class="rh"><path fill="#ffc83d" d="M0 134h300v32H0z"/></g>
+<g class="l"><path fill="#ffc83d" d="M146 34C110-34 34-46 26-8s60 62 120 42z"/><path fill="#d99a12" d="M134 26C108-8 62-18 58-2s34 34 76 28z"/><path fill="#ffc83d" d="M142 36c-14 26-40 46-66 58l4-24-24-2c30-6 58-20 76-40z"/></g>
+<g class="r"><path fill="#ffc83d" d="M154 34C190-34 266-46 274-8s-60 62-120 42z"/><path fill="#d99a12" d="M166 26C192-8 238-18 242-2s-34 34-76 28z"/><path fill="#ffc83d" d="M158 36c14 26 40 46 66 58l-4-24 24-2c-30-6-58-20-76-40z"/></g>
+<g class="k"><rect x="128" y="10" width="44" height="42" rx="13" fill="#ffd76a"/></g></svg></div></div><main>
+<div class="pup"><img src="dog/hearts.png" alt=""><svg class="hat" viewBox="0 0 120 90"></svg></div>
+<h1>Happy Christmas my love</h1>
+<p class="sub">Your gift: seven lunches, on me</p>
 <p class="lead">Pick any seven days at work, and lunch is my treat. ¥1,500 each time, ¥10,500 in all.</p>
 <p id="left" aria-live="polite">7 lunches left</p>
 <div id="list"></div>
 <div class="foot"><img src="dog/crumbs.png" alt=""><p id="tip">Tap a ticket when you use it.<br>Tap again if it was a mistake.</p><p style="margin-top:14px">I love you<br>Sander</p>
-<a href="./" target="_top">Walk the journey again</a></div>
+<a href="gift.html" target="_top" id="keep">Open my tickets on their own page, to save for later</a><br><a href="./" target="_top">Walk the journey again</a></div>
 </main>
 <script>
 {
@@ -60,5 +94,50 @@ list.onclick=e=>{const b=e.target.closest('.t');if(!b)return;const i=b.id.slice(
  if(used[i])delete used[i];else{try{top.snd.fx('stamp')}catch{}const d=new Date;used[i]=d.getMonth()+1+'/'+d.getDate()}
  try{localStorage.setItem(KEY,JSON.stringify(used))}catch{}paint()};
 paint();
+/* ---------- snow, lights and the present ---------- */
+const $=q=>document.querySelector(q),calm=matchMedia('(prefers-reduced-motion:reduce)').matches,fx=(...a)=>{try{top.snd.fx(...a)}catch{}};
+$('.hat').innerHTML='<g stroke="#3a2814" stroke-width="4" stroke-linejoin="round"><path fill="#e0313f" d="M14 66C22 22 62-4 100 24c10 8 14 20 12 30-8-6-16-8-22-4 4 6 6 12 6 18z"/><rect x="4" y="60" width="100" height="22" rx="11" fill="#fff"/><circle cx="111" cy="58" r="12" fill="#fff"/></g>';
+const L=$('.lights'),lights=()=>{const w=innerWidth,n=Math.max(8,Math.round(w/44));let p='M0 6',c='';for(let i=0;i<4;i++)p+=`Q${w*(i+.5)/4} 62 ${w*(i+1)/4} 6`;for(let i=0;i<n;i++){const x=w*(i+.5)/n,q=(x/w*4)%1,y=6+56*2*q*(1-q);c+=`<circle cx="${x}" cy="${y+9}" r="7" fill="${['#ffd166','#7fd8a4','#ff8b94','#9adcf5'][i%4]}"/>`}L.setAttribute('viewBox',`0 0 ${w} 64`);L.innerHTML=`<path d="${p}" fill="none" stroke="#3b0a12" stroke-width="3"/>`+c};
+const sc=$('#snow'),g=sc.getContext('2d');let W,H;const flakes=Array.from({length:70},()=>({x:Math.random(),y:Math.random(),r:1.5+Math.random()*3.5,s:.03+Math.random()*.06,p:Math.random()*6})),bits=[];
+const size=()=>{W=innerWidth;H=innerHeight;const q=Math.min(devicePixelRatio||1,1.5);sc.width=W*q;sc.height=H*q;g.setTransform(q,0,0,q,0,0);lights()};
+const throwBits=(x,y,n,pow,cols)=>{for(let i=0;i<(calm?3:n);i++){const a=Math.random()*6.283,v=pow*(.3+Math.random());bits.push({x,y,vx:Math.cos(a)*v,vy:Math.sin(a)*v-pow*.5,a:a,w:(Math.random()-.5)*12,s:6+Math.random()*15,c:cols[i%cols.length],k:Math.random(),l:1})}if(bits.length>240)bits.splice(0,bits.length-240)};
+let last=0;const draw=n=>{const dt=Math.min(.05,(n-last)/1000||.016);last=n;g.clearRect(0,0,W,H);g.fillStyle='#fff';
+  for(const f of flakes){if(!calm)f.y+=f.s*dt*1.3;if(f.y>1.03){f.y=-.03;f.x=Math.random()}g.globalAlpha=document.body.className==='open'?.4:.8;g.beginPath();g.arc(f.x*W+Math.sin(n/1600+f.p)*16,f.y*H,f.r,0,7);g.fill()}
+  for(let i=bits.length;i--;){const b=bits[i];b.vy+=760*dt;b.vx*=1-dt;b.x+=b.vx*dt;b.y+=b.vy*dt;b.a+=b.w*dt;b.l-=dt*.45;if(b.l<=0||b.y>H+40){bits.splice(i,1);continue}g.globalAlpha=Math.min(1,b.l*3);g.fillStyle=b.c;g.save();g.translate(b.x,b.y);g.rotate(b.a);g.beginPath();g.moveTo(-b.s,-b.s*.5);g.lineTo(b.s*.2,-b.s*(.5+b.k*.4));g.lineTo(b.s,b.s*.1);g.lineTo(b.s*.3,b.s*.6);g.lineTo(-b.s*.7,b.s*(.3+b.k*.3));g.fill();g.restore()}
+  g.globalAlpha=1;requestAnimationFrame(draw)};
+size();addEventListener('resize',size);requestAnimationFrame(draw);
+// she always unwraps it at the end of the journey; opened directly later, the tickets are simply there
+let seen=false;try{seen=localStorage.getItem('shu-open')}catch{}
+const wrap=$('#wrap'),box=$('#box'),msg=$('#wrap h2');
+if(self===top)$('#keep').style.display='none';
+if(self===top&&seen){document.body.className='open'}else{
+  wrap.hidden=false;document.body.className='shut';sc.style.zIndex=6;let step=0,drag=null,busy=0,torn=0,lastS=0;
+  const pc=$('#paper'),p=pc.getContext('2d'),N=600;pc.width=pc.height=N;
+  p.fillStyle='#d8323f';p.beginPath();p.roundRect?p.roundRect(4,4,N-8,N-8,16):p.rect(4,4,N-8,N-8);p.fill();
+  const heart=(x,y,s)=>{p.beginPath();p.moveTo(x,y+s*.9);p.bezierCurveTo(x-s*1.5,y-s*.1,x-s*.8,y-s*1.1,x,y-s*.35);p.bezierCurveTo(x+s*.8,y-s*1.1,x+s*1.5,y-s*.1,x,y+s*.9);p.fill()},
+   tree=(x,y,s)=>{p.beginPath();for(const k of[0,1,2]){const w=s*(.55+k*.25),t=y-s*1.2+k*s*.6;p.moveTo(x,t);p.lineTo(x+w,t+s*.85);p.lineTo(x-w,t+s*.85)}p.fill();p.fillRect(x-s*.15,y+s*.8,s*.3,s*.4)};
+  for(let y=0;y<6;y++)for(let x=0;x<6;x++){const X=50+x*100+(y%2)*50,Y=52+y*100;p.fillStyle=(x+y)%2?'#fff':'#ffe39a';if(X<N-20)(x+y)%2?heart(X,Y,19):tree(X,Y,19)}
+  p.strokeStyle='#5c0d18';p.lineWidth=8;p.strokeRect(4,4,N-8,N-8);
+  const say=(t,n)=>{msg.textContent=t;box.classList.toggle('nudge',!!n)};
+  const grid=new Set;
+  // rip: a ragged hole with a pale torn edge, plus flying scraps
+  const rip=(x,y,r)=>{const b=box.getBoundingClientRect(),px=(x-b.left)/b.width*N,py=(y-b.top)/b.height*N;if(px<-60||py<-60||px>N+60||py>N+60)return;
+    const pts=[];for(let i=0;i<13;i++){const a=i/13*6.283,q=r*(.72+Math.random()*.5);pts.push([Math.cos(a)*q,Math.sin(a)*q])}
+    for(const[k,op,c]of[[1.13,'source-atop','#fff1e6'],[1,'destination-out','#000']]){p.globalCompositeOperation=op;p.fillStyle=c;p.beginPath();pts.forEach(([a,q],i)=>p[i?'lineTo':'moveTo'](px+a*k,py+q*k));p.fill()}
+    for(let i=0;i<100;i++){const a=(i%10+.5)*60,q=((i/10|0)+.5)*60;if((a-px)**2+(q-py)**2<r*r*.85)grid.add(i)}
+    throwBits(x,y,4,210,['#d8323f','#fff1e6','#b8202e']);const n=performance.now();if(n-lastS>85){lastS=n;fx('tear')}
+    if(grid.size>56&&step===1){step=2;busy=1;p.globalCompositeOperation='source-over';throwBits(b.left+b.width/2,b.top+b.height/2,60,560,['#d8323f','#fff1e6','#b8202e','#ffe39a']);fx('tear');pc.style.transition='opacity .25s';pc.style.opacity=0;say('Now open it!',1);setTimeout(()=>busy=0,450)}};
+  const act=(x,y)=>{if(busy)return;
+    if(step===0){step=1;busy=1;wrap.classList.add('s1');fx('ribbon');say('Tear the paper!',0);setTimeout(()=>busy=0,650)}
+    else if(step===1)rip(x,y,125);
+    else if(step===2){step=3;busy=1;wrap.classList.add('s3');fx('lid');msg.style.animation='none';msg.offsetWidth;msg.style.animation='';say('Happy Christmas my love',0);const b=box.getBoundingClientRect();
+      for(let i=0;i<4;i++)setTimeout(()=>throwBits(W*[.5,.2,.8,.5][i],i?H*.3:b.top+30,i?34:70,i?420:640,['#ffd166','#fff','#ff8b94','#7fd8a4']),i*330);
+      try{localStorage.setItem('shu-open',1)}catch{}
+      setTimeout(()=>{scrollTo(0,0);document.body.className='open';wrap.classList.add('bye');sc.style.zIndex='';fx('sleigh',8);setTimeout(()=>wrap.remove(),950)},3600)}};
+  wrap.addEventListener('pointerdown',e=>{drag=[e.clientX,e.clientY];act(e.clientX,e.clientY);try{wrap.setPointerCapture(e.pointerId)}catch{}});
+  wrap.addEventListener('pointermove',e=>{if(!drag||step!==1||busy)return;const[x,y]=drag,d=Math.hypot(e.clientX-x,e.clientY-y);if(d>16){drag=[e.clientX,e.clientY];rip(e.clientX,e.clientY,88)}});
+  for(const n of['pointerup','pointercancel'])wrap.addEventListener(n,()=>drag=null);
+  box.addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();const b=box.getBoundingClientRect();act(b.left+Math.random()*b.width,b.top+Math.random()*b.height)}});
+}
 }
 </script></body></html>
